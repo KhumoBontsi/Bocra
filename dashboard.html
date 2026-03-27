@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BOCRA User Dashboard — track complaints, verify licenses, and manage your profile." />
+  <title>BOCRA — My Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23003B73'/><text y='24' x='4' font-size='22'>📡</text></svg>" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="bg-mesh" aria-hidden="true"></div>
+
+  <div class="dash-layout">
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="dash-sidebar" id="sidebar" role="navigation" aria-label="Dashboard navigation">
+      <div class="dash-logo">
+        <div style="width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#003B73,#0074D9);display:flex;align-items:center;justify-content:center;font-size:1.1rem;">📡</div>
+        <div>
+          <div style="font-family:var(--font-display);font-weight:800;font-size:0.95rem;">BOCRA</div>
+          <div style="font-size:0.62rem;color:var(--text-muted);letter-spacing:1px;">USER PORTAL</div>
+        </div>
+      </div>
+
+      <nav class="dash-nav" aria-label="User portal sections">
+        <div class="dash-nav-group">
+          <div class="dash-nav-group-label">Overview</div>
+          <a href="#" class="dash-nav-link active" data-section="overview" onclick="showSection('overview',this)">
+            <span class="nav-icon">📊</span> Dashboard
+          </a>
+        </div>
+        <div class="dash-nav-group">
+          <div class="dash-nav-group-label">Services</div>
+          <a href="#" class="dash-nav-link" data-section="complaints" onclick="showSection('complaints',this)">
+            <span class="nav-icon">📝</span> My Complaints
+            <span class="dash-nav-badge" id="complaints-badge">3</span>
+          </a>
+          <a href="#" class="dash-nav-link" data-section="verify" onclick="showSection('verify',this)">
+            <span class="nav-icon">🔍</span> License Verify
+          </a>
+          <a href="#" class="dash-nav-link" data-section="new-complaint" onclick="showSection('new-complaint',this)">
+            <span class="nav-icon">➕</span> New Complaint
+          </a>
+        </div>
+        <div class="dash-nav-group">
+          <div class="dash-nav-group-label">Account</div>
+          <a href="#" class="dash-nav-link" data-section="profile" onclick="showSection('profile',this)">
+            <span class="nav-icon">👤</span> My Profile
+          </a>
+          <a href="#" class="dash-nav-link" data-section="notifications" onclick="showSection('notifications',this)">
+            <span class="nav-icon">🔔</span> Notifications
+          </a>
+          <a href="#" class="dash-nav-link" data-section="security" onclick="showSection('security',this)">
+            <span class="nav-icon">🔒</span> Security & Privacy
+          </a>
+        </div>
+        <div class="dash-nav-group">
+          <div class="dash-nav-group-label">Information</div>
+          <a href="index.html#news" class="dash-nav-link">
+            <span class="nav-icon">📰</span> News & Updates
+          </a>
+          <a href="index.html" class="dash-nav-link">
+            <span class="nav-icon">🌐</span> BOCRA Website
+          </a>
+        </div>
+      </nav>
+
+      <div class="dash-footer">
+        <div>Logged in as</div>
+        <div id="sidebar-user-name" style="font-weight:600;color:var(--text-primary);font-size:0.82rem;margin-top:2px;"></div>
+        <button onclick="signOut()" style="display:flex;align-items:center;gap:0.4rem;margin-top:0.6rem;background:none;border:none;color:var(--danger);font-size:0.8rem;cursor:pointer;padding:0;">
+          ⬅ Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="dash-main">
+      <!-- Topbar -->
+      <div class="dash-topbar">
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <button id="sidebar-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')" style="display:none;background:none;border:none;color:var(--text-primary);font-size:1.3rem;cursor:pointer;" aria-label="Toggle sidebar">☰</button>
+          <div>
+            <h1 id="topbar-title" style="font-size:1.05rem;font-weight:700;">Dashboard</h1>
+            <div id="topbar-breadcrumb" style="font-size:0.75rem;color:var(--text-muted);">BOCRA &rsaquo; My Dashboard</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <div id="topbar-date" style="font-size:0.8rem;color:var(--text-secondary);"></div>
+          <div id="topbar-user" style="display:flex;align-items:center;gap:0.5rem;">
+            <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--primary));display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:700;" id="user-avatar-initials"></div>
+            <span id="topbar-user-name" style="font-size:0.85rem;font-weight:600;"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sections Container -->
+      <div class="dash-content" id="main-content">
+
+        <!-- ===== OVERVIEW SECTION ===== -->
+        <div id="sec-overview" class="dash-section">
+          <div style="margin-bottom:2rem;">
+            <h2 id="welcome-msg" style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;">Good morning! 👋</h2>
+            <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:0.25rem;">Here's an overview of your BOCRA account activity.</p>
+          </div>
+
+          <!-- Stat Cards -->
+          <div class="dash-stat-grid">
+            <div class="dash-stat-card" tabindex="0">
+              <div class="stat-header">
+                <div class="stat-icon" style="background:rgba(0,116,217,0.15);">📝</div>
+                <span class="badge badge-open" id="stat-open-badge"></span>
+              </div>
+              <div class="stat-val" id="stat-total-complaints">0</div>
+              <div class="stat-lbl">Total Complaints</div>
+              <div class="stat-change"><span class="stat-up">↑ 2</span> this month</div>
+            </div>
+            <div class="dash-stat-card" tabindex="0">
+              <div class="stat-header">
+                <div class="stat-icon" style="background:rgba(217,119,6,0.15);">⏳</div>
+              </div>
+              <div class="stat-val" id="stat-open-complaints">0</div>
+              <div class="stat-lbl">Open / Under Review</div>
+            </div>
+            <div class="dash-stat-card" tabindex="0">
+              <div class="stat-header">
+                <div class="stat-icon" style="background:rgba(16,185,129,0.15);">✅</div>
+              </div>
+              <div class="stat-val" id="stat-resolved-complaints">0</div>
+              <div class="stat-lbl">Resolved Complaints</div>
+            </div>
+            <div class="dash-stat-card" tabindex="0">
+              <div class="stat-header">
+                <div class="stat-icon" style="background:rgba(0,168,107,0.15);">📋</div>
+              </div>
+              <div class="stat-val">100%</div>
+              <div class="stat-lbl">Profile Completeness</div>
+              <div class="progress-bar" style="margin-top:0.5rem;"><div class="progress-fill" style="width:100%;"></div></div>
+            </div>
+          </div>
+
+          <!-- Complaints Summary Card -->
+          <div class="card" style="margin-bottom:1.5rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+              <h3 style="font-size:1rem;font-weight:700;">📋 Recent Complaints</h3>
+              <button class="btn btn-secondary btn-sm" onclick="showSection('complaints',null)">View All</button>
+            </div>
+            <div id="recent-complaints-list"></div>
+          </div>
+
+          <!-- QoS Network Chart -->
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+              <h3 style="font-size:1rem;font-weight:700;">📡 Botswana Network QoS Index (2025)</h3>
+              <span class="badge badge-active"><span class="badge-dot"></span> Live</span>
+            </div>
+            <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:1rem;">Average Quality of Service scores reported by BOCRA monitoring systems.</p>
+            <div class="chart-placeholder" role="img" aria-label="Bar chart showing monthly QoS scores">
+              <div class="chart-bar" data-height="72%" data-val="Jan: 72%"></div>
+              <div class="chart-bar" data-height="68%" data-val="Feb: 68%"></div>
+              <div class="chart-bar" data-height="75%" data-val="Mar: 75%"></div>
+              <div class="chart-bar" data-height="80%" data-val="Apr: 80%"></div>
+              <div class="chart-bar" data-height="78%" data-val="May: 78%"></div>
+              <div class="chart-bar" data-height="85%" data-val="Jun: 85%"></div>
+              <div class="chart-bar" data-height="82%" data-val="Jul: 82%"></div>
+              <div class="chart-bar" data-height="88%" data-val="Aug: 88%"></div>
+              <div class="chart-bar" data-height="86%" data-val="Sep: 86%"></div>
+              <div class="chart-bar" data-height="90%" data-val="Oct: 90%"></div>
+              <div class="chart-bar" data-height="84%" data-val="Nov: 84%"></div>
+              <div class="chart-bar" data-height="92%" data-val="Dec: 92%"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--text-muted);margin-top:0.5rem;padding:0 4px;">
+              <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== MY COMPLAINTS SECTION ===== -->
+        <div id="sec-complaints" class="dash-section" style="display:none;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;">
+            <div>
+              <h2 style="font-family:var(--font-display);font-size:1.4rem;font-weight:800;">My Complaints</h2>
+              <p style="color:var(--text-secondary);font-size:0.88rem;margin-top:0.25rem;">Track all your submitted complaints and their resolution status.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="showSection('new-complaint',null)">+ New Complaint</button>
+          </div>
+          <div id="all-complaints-list"></div>
+        </div>
+
+        <!-- ===== LICENSE VERIFY SECTION ===== -->
+        <div id="sec-verify" class="dash-section" style="display:none;">
+          <div style="margin-bottom:2rem;">
+            <h2 style="font-family:var(--font-display);font-size:1.4rem;font-weight:800;">🔍 License Verification</h2>
+            <p style="color:var(--text-secondary);font-size:0.88rem;margin-top:0.25rem;">Check the validity of any BOCRA license instantly.</p>
+          </div>
+          <div class="card" style="max-width:560px;">
+            <form id="verify-form" aria-label="License verification">
+              <div style="display:flex;gap:0.75rem;">
+                <input id="verify-input" type="text" class="form-input" placeholder="License ID (e.g. LIC-2024-5521) or company" aria-label="License ID" style="flex:1;" />
+                <button type="submit" class="btn btn-primary" aria-label="Verify">🔍 Verify</button>
+              </div>
+            </form>
+            <div style="margin-top:0.75rem;font-size:0.78rem;color:var(--text-muted);">
+              Try: <button onclick="setAndVerify('LIC-2024-5521')" style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:0.78rem;">LIC-2024-5521</button> ·
+              <button onclick="setAndVerify('LIC-2023-4410')" style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:0.78rem;">LIC-2023-4410</button>
+            </div>
+            <div id="verify-result" class="verify-result" role="region" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- ===== NEW COMPLAINT SECTION ===== -->
+        <div id="sec-new-complaint" class="dash-section" style="display:none;">
+          <div style="margin-bottom:2rem;">
+            <h2 style="font-family:var(--font-display);font-size:1.4rem;font-weight:800;">📝 File New Complaint</h2>
+            <p style="color:var(--text-secondary);font-size:0.88rem;margin-top:0.25rem;">Submit a new complaint against a licensed operator.</p>
+          </div>
+          <div class="card" style="max-width:640px;">
+            <form id="complaint-form" aria-label="New complaint form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="complaint-category" class="form-label">Complaint Type <span class="required">*</span></label>
+                  <select id="complaint-category" class="form-select" required>
+                    <option value="">— Select —</option>
+                    <option value="network_quality">📶 Network Quality</option>
+                    <option value="billing">💳 Billing Dispute</option>
+                    <option value="unauthorized_charges">⚠️ Unauthorized Charges</option>
+                    <option value="service_outage">❌ Service Outage</option>
+                    <option value="data_protection">🔒 Data Protection</option>
+                    <option value="other">📋 Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="complaint-operator" class="form-label">Operator <span class="required">*</span></label>
+                  <select id="complaint-operator" class="form-select" required>
+                    <option value="">— Select —</option>
+                    <option>BTC Smega</option>
+                    <option>Mascom Wireless</option>
+                    <option>Orange Botswana</option>
+                    <option>BTC Fixed Line</option>
+                    <option>Other ISP</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="complaint-desc" class="form-label">Description <span class="required">*</span></label>
+                <textarea id="complaint-desc" class="form-textarea" required rows="5" placeholder="Describe your issue in detail..."></textarea>
+              </div>
+              <div class="form-group">
+                <label for="complaint-priority" class="form-label">Priority</label>
+                <select id="complaint-priority" class="form-select">
+                  <option value="low">🟢 Low</option>
+                  <option value="medium" selected>🟡 Medium</option>
+                  <option value="high">🔴 High</option>
+                </select>
+              </div>
+              <div class="data-consent" role="note" style="font-size:0.77rem;">
+                🔒 Your complaint will be processed under the Botswana Data Protection Act 2018. Only necessary data will be retained.
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:0.75rem;">📤 Submit Complaint</button>
+              <div class="form-success-msg" role="alert" aria-live="assertive"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ===== PROFILE SECTION ===== -->
+        <div id="sec-profile" class="dash-section" style="display:none;">
+          <div style="margin-bottom:2rem;">
+            <h2 style="font-family:var(--font-display);font-size:1.4rem;font-weight:800;">👤 My Profile</h2>
+            <p style="color:var(--text-secondary);font-size:0.88rem;margin-top:0.25rem;">Manage your personal information and account details.</p>
+          </div>
+          <div style="display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:start;max-width:700px;">
+            <div style="text-align:center;">
+              <div id="profile-avatar" style="width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--primary));margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;border:3px solid var(--border-bright);"></div>
+              <button class="btn btn-secondary btn-sm" style="margin-top:0.75rem;">Change Photo</button>
+            </div>
+            <div class="card">
+              <form id="profile-form" aria-label="Profile update form">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="profile-name" class="form-label">Full Name</label>
+                    <input id="profile-name" type="text" class="form-input" />
+                  </div>
+                  <div class="form-group">
+                    <label for="profile-email" class="form-label">Email</label>
+                    <input id="profile-email" type="email" class="form-input" disabled style="opacity:0.6;" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="profile-phone" class="form-label">Phone Number</label>
+                  <input id="profile-phone" type="tel" class="form-input" placeholder="+267 71 234 567" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Account Type</label>
+                  <div style="display:flex;align-items:center;gap:0.6rem;padding:0.75rem 1rem;background:rgba(0,116,217,0.06);border:1px solid var(--border);border-radius:10px;font-size:0.87rem;">
+                    <span>👤</span> <span id="profile-role-badge"></span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Member Since</label>
+                  <div id="profile-since" style="padding:0.75rem 1rem;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;font-size:0.87rem;color:var(--text-secondary);"></div>
+                </div>
+                <div class="card" style="border-color:rgba(0,168,107,0.25);background:rgba(0,168,107,0.04);margin-bottom:1rem;">
+                  <h4 style="font-size:0.85rem;margin-bottom:0.5rem;color:var(--green);">🔒 Your Data Rights (DPA 2018)</h4>
+                  <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem;">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="App.toast('Data export request submitted. You will receive your data within 30 days.','success')">📥 Export My Data</button>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="App.toast('Deletion request received. A BOCRA officer will contact you.','success')">🗑 Request Deletion</button>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="App.toast('Consent preferences updated.','success')">⚙️ Manage Consent</button>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">💾 Save Profile</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== NOTIFICATIONS SECTION ===== -->
+        <div id="sec-notifications" class="dash-section" style="display:none;">
+          <h2 style="font-family:var(--font-display);font-size:1.4rem;font-weight:800;margin-bottom:0.5rem;">🔔 Notifications</h2>
+          <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:2rem;">Regulatory updates, complaint status changes, and announcements.</p>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;" id="notifications-list">
+            <div class="card" style="border-color:rgba(0,116,217,0.3);background:rgba(0,116,217,0.04);">
+              <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+                <div style="font-size:1.3rem;">📋</div>
+                <div>
+                  <div style="font-size:0.88rem;font-weight:600;margin-bottom:0.25rem;">Complaint CMP-2025-001 Under Review</div>
+                  <div style="font-size:0.82rem;color:var(--text-secondary);">Your complaint about BTC Smega network quality has been received and is being reviewed by BOCRA officers.</div>
+                  <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.4rem;">15 March 2025 · 14:30</div>
+                </div>
+                <span class="badge badge-open" style="margin-left:auto;white-space:nowrap;">New</span>
+              </div>
+            </div>
+            <div class="card" style="border-color:rgba(16,185,129,0.25);background:rgba(16,185,129,0.04);">
+              <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+                <div style="font-size:1.3rem;">✅</div>
+                <div>
+                  <div style="font-size:0.88rem;font-weight:600;margin-bottom:0.25rem;">Complaint CMP-2025-002 Resolved</div>
+                  <div style="font-size:0.82rem;color:var(--text-secondary);">Your billing dispute with Mascom has been resolved. A refund has been credited to your account.</div>
+                  <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.4rem;">5 March 2025 · 10:00</div>
+                </div>
+                <span class="badge badge-resolved" style="margin-left:auto;white-space:nowrap;">Resolved</span>
+              </div>
+            </div>
+            <div class="card">
+              <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+                <div style="font-size:1.3rem;">📰</div>
+                <div>
+                  <div style="font-size:0.88rem;font-weight:600;margin-bottom:0.25rem;">New BOCRA Data Protection Guidelines</div>
+                  <div style="font-size:0.82rem;color:var(--text-secondary);">BOCRA has released new guidelines for telecom operators on data protection compliance effective April 2025.</div>
+                  <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.4rem;">8 March 2025 · 09:15</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== SECURITY SECTION ===== -->
+        <div id="sec-security" class="dash-section" style="display:none;">
+          <h2 style="font-family:var(--font-display);font-size:1.4rem;font-weight:800;margin-bottom:0.5rem;">🔒 Security & Privacy</h2>
+          <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:2rem;">Manage your security settings and privacy preferences.</p>
+          <div style="display:grid;gap:1.25rem;max-width:600px;">
+            <div class="card">
+              <h3 style="font-size:0.95rem;margin-bottom:1rem;">🔑 Change Password</h3>
+              <form aria-label="Change password form" onsubmit="event.preventDefault();App.toast('Password updated successfully!','success')">
+                <div class="form-group">
+                  <label for="cur-pw" class="form-label">Current Password</label>
+                  <input id="cur-pw" type="password" class="form-input" placeholder="Current password" autocomplete="current-password" />
+                </div>
+                <div class="form-group">
+                  <label for="new-pw" class="form-label">New Password</label>
+                  <input id="new-pw" type="password" class="form-input" placeholder="Min 8 chars, uppercase, symbol" autocomplete="new-password" />
+                </div>
+                <div class="form-group">
+                  <label for="new-pw2" class="form-label">Confirm New Password</label>
+                  <input id="new-pw2" type="password" class="form-input" placeholder="Repeat new password" autocomplete="new-password" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Update Password</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3 style="font-size:0.95rem;margin-bottom:0.75rem;">🛡 Two-Factor Authentication</h3>
+              <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:1rem;">Add an extra layer of security to your account.</p>
+              <button class="btn btn-green btn-sm" onclick="App.toast('2FA setup via SMS will be available soon.','success')">Enable 2FA</button>
+            </div>
+            <div class="card" style="border-color:rgba(0,168,107,0.25);background:rgba(0,168,107,0.04);">
+              <h3 style="font-size:0.95rem;margin-bottom:0.75rem;color:var(--green);">📋 Privacy & Data Rights</h3>
+              <p style="font-size:0.83rem;color:var(--text-secondary);margin-bottom:1rem;">Per the Botswana Data Protection Act 2018, you have the following rights:</p>
+              <ul style="display:flex;flex-direction:column;gap:0.5rem;font-size:0.83rem;color:var(--text-secondary);">
+                <li>✅ Right to access your personal data</li>
+                <li>✅ Right to correct inaccurate data</li>
+                <li>✅ Right to erasure (right to be forgotten)</li>
+                <li>✅ Right to data portability</li>
+                <li>✅ Right to object to processing</li>
+              </ul>
+              <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem;">
+                <button class="btn btn-secondary btn-sm" onclick="App.toast('Data export requested. Ready in 48 hours.','success')">📥 Export Data</button>
+                <button class="btn btn-secondary btn-sm" onclick="App.toast('Deletion request submitted. We will contact you.','success')">🗑 Delete Account</button>
+              </div>
+            </div>
+            <div class="card">
+              <h3 style="font-size:0.95rem;margin-bottom:0.75rem;">📋 Active Sessions</h3>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:0.75rem;background:rgba(0,116,217,0.06);border:1px solid var(--border);border-radius:8px;">
+                <div>
+                  <div style="font-size:0.85rem;font-weight:600;">Current Session</div>
+                  <div style="font-size:0.75rem;color:var(--text-muted);">Browser • Gaborone, BW</div>
+                </div>
+                <span class="badge badge-active"><span class="badge-dot"></span> Active</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end dash-content -->
+    </div><!-- end dash-main -->
+  </div><!-- end dash-layout -->
+
+  <!-- Complaint Detail Modal -->
+  <div id="complaint-detail-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="complaint-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="complaint-modal-title">Complaint Details</h2>
+        <button class="modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div id="complaint-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Cypher Chatbot -->
+  <button class="chatbot-trigger" aria-label="Open Cypher AI Assistant">🤖</button>
+  <div id="chatbot-window" class="chatbot-window" role="dialog" aria-label="Cypher - BOCRA AI Assistant">
+    <div class="chat-header">
+      <div class="chat-avatar">🤖</div>
+      <div class="chat-header-info"><h4>Cypher</h4><span>● Online</span></div>
+      <div class="chat-header-actions">
+        <button class="chat-header-btn" id="chat-close" aria-label="Close chat">✕</button>
+      </div>
+    </div>
+    <div class="chat-lang-toggle">
+      <button class="lang-btn active" data-lang="en">🇬🇧 English</button>
+      <button class="lang-btn" data-lang="tn">🇧🇼 Setswana</button>
+    </div>
+    <div id="chat-messages" class="chat-messages" role="log" aria-live="polite"></div>
+    <div id="quick-replies" class="chat-quick-replies"></div>
+    <div class="chat-input-row">
+      <textarea id="chat-input" class="chat-input" rows="1" placeholder="Ask Cypher..." maxlength="500" aria-label="Message Cypher"></textarea>
+      <button id="chat-send" class="chat-send" aria-label="Send">➤</button>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+  <script src="chatbot.js"></script>
+  <script>
+    let currentUser = null;
+
+    async function initDashboard() {
+      const session = db.getSession();
+      if (!session) { window.location.href = 'auth.html'; return; }
+      currentUser = session.user;
+
+      // Populate UI with user info
+      const name = currentUser.full_name;
+      const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2);
+      document.getElementById('sidebar-user-name').textContent = name;
+      document.getElementById('topbar-user-name').textContent = name.split(' ')[0];
+      document.getElementById('user-avatar-initials').textContent = initials;
+      document.getElementById('topbar-date').textContent = new Date().toLocaleDateString('en-BW', { weekday:'short', day:'numeric', month:'short', year:'numeric' });
+
+      const hour = new Date().getHours();
+      const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+      document.getElementById('welcome-msg').textContent = `${greeting}, ${name.split(' ')[0]}! 👋`;
+
+      // Profile section
+      document.getElementById('profile-name').value = name;
+      document.getElementById('profile-email').value = currentUser.email;
+      document.getElementById('profile-phone').value = currentUser.phone || '';
+      document.getElementById('profile-avatar').textContent = initials;
+      document.getElementById('profile-role-badge').textContent = currentUser.role === 'admin' ? '🛡 Administrator' : '👤 Registered User';
+      document.getElementById('profile-since').textContent = new Date(currentUser.created_at).toLocaleDateString('en-BW', { day:'numeric', month:'long', year:'numeric' });
+
+      await loadDashboardData();
+      initCharts();
+    }
+
+    async function loadDashboardData() {
+      const { data: complaints } = await db.getComplaints(currentUser.id);
+      const total = complaints.length;
+      const open = complaints.filter(c => c.status !== 'resolved').length;
+      const resolved = complaints.filter(c => c.status === 'resolved').length;
+
+      document.getElementById('stat-total-complaints').textContent = total;
+      document.getElementById('stat-open-complaints').textContent = open;
+      document.getElementById('stat-resolved-complaints').textContent = resolved;
+      if (document.getElementById('stat-open-badge')) {
+        document.getElementById('stat-open-badge').textContent = open + ' open';
+      }
+
+      // Recent complaints (overview)
+      const recentEl = document.getElementById('recent-complaints-list');
+      if (recentEl) {
+        if (!complaints.length) {
+          recentEl.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:1.5rem;">No complaints filed yet. <a href="#" onclick="showSection(\'new-complaint\',null)" style="color:var(--accent);">File one now</a>.</p>';
+        } else {
+          recentEl.innerHTML = '';
+          complaints.slice(0,3).forEach(c => recentEl.appendChild(buildComplaintCard(c)));
+        }
+      }
+
+      // All complaints
+      const allEl = document.getElementById('all-complaints-list');
+      if (allEl) {
+        if (!complaints.length) {
+          allEl.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:2rem;">No complaints yet.</p>';
+        } else {
+          allEl.innerHTML = '';
+          complaints.forEach(c => allEl.appendChild(buildComplaintCard(c)));
+        }
+      }
+    }
+
+    function buildComplaintCard(c) {
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.style = 'margin-bottom:0.75rem;cursor:pointer;';
+      div.setAttribute('tabindex', '0');
+      div.setAttribute('role', 'button');
+      div.setAttribute('aria-label', `Complaint ${c.id}: ${c.category}`);
+
+      const statusMap = { open:'badge-open', under_review:'badge-review', resolved:'badge-resolved' };
+      const statusLabel = { open:'Open', under_review:'Under Review', resolved:'Resolved' };
+      const categoryLabel = c.category.replace(/_/g,' ').replace(/\b\w/g,l=>l.toUpperCase());
+
+      div.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <code style="font-size:0.8rem;color:var(--accent);font-weight:700;">${c.id}</code>
+            <span class="badge ${statusMap[c.status] || 'badge-open'}"><span class="badge-dot"></span>${statusLabel[c.status] || c.status}</span>
+            <span class="badge badge-review" style="font-size:0.68rem;">${c.priority.toUpperCase()}</span>
+          </div>
+          <span style="font-size:0.75rem;color:var(--text-muted);">${new Date(c.created_at).toLocaleDateString('en-BW')}</span>
+        </div>
+        <div style="font-size:0.88rem;font-weight:600;margin-bottom:0.3rem;">${categoryLabel} — ${c.operator}</div>
+        <div style="font-size:0.82rem;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${c.description}</div>
+        ${c.resolution ? `<div style="margin-top:0.6rem;padding:0.5rem 0.75rem;background:rgba(16,185,129,0.08);border-radius:8px;font-size:0.8rem;color:var(--success);">✅ Resolution: ${c.resolution}</div>` : ''}
+      `;
+      div.onclick = () => showComplaintDetail(c);
+      div.onkeydown = e => { if (e.key==='Enter') showComplaintDetail(c); };
+      return div;
+    }
+
+    function showComplaintDetail(c) {
+      const body = document.getElementById('complaint-modal-body');
+      const title = document.getElementById('complaint-modal-title');
+      title.textContent = `Complaint ${c.id}`;
+      body.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div class="verify-row"><span class="key">Status</span><span class="val"><span class="badge badge-${c.status==='resolved'?'resolved':c.status==='under_review'?'review':'open'}">${c.status.replace(/_/g,' ')}</span></span></div>
+          <div class="verify-row"><span class="key">Category</span><span class="val">${c.category.replace(/_/g,' ')}</span></div>
+          <div class="verify-row"><span class="key">Operator</span><span class="val">${c.operator}</span></div>
+          <div class="verify-row"><span class="key">Priority</span><span class="val">${c.priority}</span></div>
+          <div class="verify-row"><span class="key">Submitted</span><span class="val">${new Date(c.created_at).toLocaleString('en-BW')}</span></div>
+          <div class="verify-row"><span class="key">Last Updated</span><span class="val">${new Date(c.updated_at).toLocaleString('en-BW')}</span></div>
+          <div style="padding:1rem;background:rgba(255,255,255,0.04);border-radius:10px;margin-top:0.5rem;">
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.4rem;">DESCRIPTION</div>
+            <div style="font-size:0.87rem;line-height:1.7;">${c.description}</div>
+          </div>
+          ${c.resolution ? `<div style="padding:1rem;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);border-radius:10px;">
+            <div style="font-size:0.78rem;color:var(--green);margin-bottom:0.4rem;">RESOLUTION</div>
+            <div style="font-size:0.87rem;">${c.resolution}</div>
+          </div>` : ''}
+          ${c.status !== 'resolved' ? `<div style="padding:0.75rem;background:rgba(0,116,217,0.06);border-radius:8px;font-size:0.82rem;color:var(--text-secondary);">
+            ⏳ This complaint is being processed. We aim to resolve ${c.priority === 'high' ? 'high priority' : ''} complaints within 5–14 business days.
+          </div>` : ''}
+        </div>
+      `;
+      App.openModal('complaint-detail-modal');
+    }
+
+    function showSection(id, linkEl) {
+      document.querySelectorAll('.dash-section').forEach(s => s.style.display = 'none');
+      document.getElementById('sec-' + id).style.display = 'block';
+      document.querySelectorAll('.dash-nav-link').forEach(l => l.classList.remove('active'));
+      if (linkEl) linkEl.classList.add('active');
+      else {
+        const link = document.querySelector(`[data-section="${id}"]`);
+        if (link) link.classList.add('active');
+      }
+      const titles = { overview:'Dashboard', complaints:'My Complaints', verify:'License Verification', 'new-complaint':'New Complaint', profile:'My Profile', notifications:'Notifications', security:'Security & Privacy' };
+      document.getElementById('topbar-title').textContent = titles[id] || 'Dashboard';
+      document.getElementById('topbar-breadcrumb').textContent = `BOCRA › ${titles[id] || id}`;
+      return false;
+    }
+
+    function setAndVerify(id) {
+      document.getElementById('verify-input').value = id;
+      document.getElementById('verify-form').requestSubmit();
+    }
+
+    function initCharts() {
+      document.querySelectorAll('.chart-bar').forEach((bar, i) => {
+        const h = bar.dataset.height || '50%';
+        bar.style.height = '0%';
+        setTimeout(() => { bar.style.height = h; }, 300 + i * 60);
+      });
+    }
+
+    async function signOut() {
+      await db.signOut();
+      App.toast('Signed out successfully.', 'success');
+      setTimeout(() => window.location.href = 'index.html', 800);
+    }
+
+    document.getElementById('profile-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const { data, error } = await db.updateUser(currentUser.id, {
+        full_name: document.getElementById('profile-name').value,
+        phone: document.getElementById('profile-phone').value
+      });
+      if (!error) App.toast('Profile updated successfully!', 'success');
+      else App.toast(error.message, 'error');
+    });
+
+    // Mobile sidebar toggle
+    if (window.innerWidth < 768) {
+      document.getElementById('sidebar-toggle').style.display = 'block';
+    }
+
+    initDashboard();
+  </script>
+</body>
+</html>

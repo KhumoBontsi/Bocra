@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="BOCRA — Botswana Communications Regulatory Authority. Regulating telecommunications, broadcasting, postal and internet services for a connected Botswana." />
+  <meta name="keywords"
+    content="BOCRA, Botswana, telecommunications, regulation, broadband, broadcasting, complaints, licensing" />
+  <meta property="og:title" content="BOCRA — Botswana Communications Regulatory Authority" />
+  <meta property="og:description" content="Empowering Botswana through world-class communications regulation." />
+  <meta name="theme-color" content="#003B73" />
+  <title>BOCRA — Botswana Communications Regulatory Authority</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="logo.png" />
+</head>
+
+<body>
+  <!-- Skip Navigation for Accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Animated Background -->
+  <div class="bg-mesh" aria-hidden="true"></div>
+  <div class="particles" aria-hidden="true"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" aria-label="BOCRA Home">
+      <div
+        style="width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#003B73,#0074D9);display:flex;align-items:center;justify-content:center;font-size:1.4rem;">
+        📡</div>
+      <div class="nav-logo-text">
+        <span class="brand">BOCRA</span>
+        <span class="sub">Botswana • Est. 1996</span>
+      </div>
+    </a>
+
+    <div class="nav-links" role="menubar">
+      <div class="nav-dropdown" role="none">
+        <a href="#about" class="nav-link" role="menuitem" aria-haspopup="true">About ▾</a>
+        <div class="nav-dropdown-menu" role="menu">
+          <a href="#about" class="nav-dropdown-item" role="menuitem">🏛 Profile</a>
+          <a href="#about" class="nav-dropdown-item" role="menuitem">📜 History</a>
+          <a href="#about" class="nav-dropdown-item" role="menuitem">👥 Board of Directors</a>
+          <a href="#about" class="nav-dropdown-item" role="menuitem">💼 Careers</a>
+        </div>
+      </div>
+      <div class="nav-dropdown" role="none">
+        <a href="#services" class="nav-link" role="menuitem" aria-haspopup="true">Mandate ▾</a>
+        <div class="nav-dropdown-menu" role="menu">
+          <a href="#services" class="nav-dropdown-item" role="menuitem">📡 Telecommunications</a>
+          <a href="#services" class="nav-dropdown-item" role="menuitem">📺 Broadcasting</a>
+          <a href="#services" class="nav-dropdown-item" role="menuitem">📮 Postal</a>
+          <a href="#services" class="nav-dropdown-item" role="menuitem">🌐 Internet & ccTLD</a>
+          <a href="#services" class="nav-dropdown-item" role="menuitem">🔒 Cybersecurity (CIRT)</a>
+        </div>
+      </div>
+      <a href="#licensing" class="nav-link" role="menuitem">Licensing</a>
+      <a href="#complaints" class="nav-link" role="menuitem">Complaints</a>
+      <a href="#news" class="nav-link" role="menuitem">News &amp; Media</a>
+      <a href="#tenders" class="nav-link" role="menuitem">Tenders</a>
+    </div>
+
+    <div class="nav-actions">
+      <!-- Accessibility Controls -->
+      <div class="nav-accessibility" role="group" aria-label="Accessibility options">
+        <button id="font-decrease" aria-label="Decrease font size" title="Decrease font size">A-</button>
+        <button id="font-increase" aria-label="Increase font size" title="Increase font size">A+</button>
+        <button id="a11y-btn" aria-label="Accessibility settings" aria-expanded="false">♿</button>
+      </div>
+      <button id="search-trigger" class="btn-outline-nav" aria-label="Search (Ctrl+K)" title="Search (Ctrl+K)">🔍
+        Search</button>
+      <a href="auth.html" class="btn-outline-nav" id="nav-login" aria-label="Login to BOCRA Portal">Login</a>
+      <a href="auth.html#signup" class="btn btn-nav-cta" id="nav-signup" aria-label="Create BOCRA Account">Sign Up</a>
+
+      <!-- User menu (shown when logged in) -->
+      <div id="nav-user-menu" style="display:none;align-items:center;gap:0.5rem;">
+        <a href="dashboard.html" class="btn-outline-nav" aria-label="My Dashboard">👤 <span
+            id="nav-user-name"></span></a>
+        <button onclick="db.signOut().then(()=>{App.updateAuthUI();App.toast('Signed out','success')})"
+          class="btn-outline-nav" aria-label="Sign out">Sign Out</button>
+      </div>
+    </div>
+
+    <button class="hamburger" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Navigation -->
+  <div id="mobile-nav" class="nav-mobile" role="navigation" aria-label="Mobile navigation">
+    <a href="#about" class="nav-link">🏛 About BOCRA</a>
+    <a href="#services" class="nav-link">⚙️ Our Mandate</a>
+    <a href="#licensing" class="nav-link">📋 Licensing</a>
+    <a href="#complaints" class="nav-link">📝 File Complaint</a>
+    <a href="#news" class="nav-link">📰 News & Media</a>
+    <a href="auth.html" class="nav-link">🔑 Login / Sign Up</a>
+    <a href="dashboard.html" class="nav-link">📊 My Dashboard</a>
+  </div>
+
+  <!-- Accessibility Panel -->
+  <div id="a11y-panel" class="a11y-panel" role="dialog" aria-label="Accessibility Settings" aria-modal="false">
+    <h4>♿ Accessibility</h4>
+    <div class="a11y-row">
+      <label for="toggle-high-contrast">High Contrast</label>
+      <label class="toggle-switch"><input type="checkbox" id="toggle-high-contrast" /><span
+          class="toggle-slider"></span></label>
+    </div>
+    <div class="a11y-row">
+      <label for="toggle-large-text">Large Text</label>
+      <label class="toggle-switch"><input type="checkbox" id="toggle-large-text" /><span
+          class="toggle-slider"></span></label>
+    </div>
+    <div class="a11y-row">
+      <label for="toggle-dyslexia">Dyslexia Font</label>
+      <label class="toggle-switch"><input type="checkbox" id="toggle-dyslexia" /><span
+          class="toggle-slider"></span></label>
+    </div>
+    <div class="a11y-row">
+      <label for="toggle-reduce-motion">Reduce Motion</label>
+      <label class="toggle-switch"><input type="checkbox" id="toggle-reduce-motion" /><span
+          class="toggle-slider"></span></label>
+    </div>
+  </div>
+
+  <!-- Command Palette -->
+  <div id="command-palette" class="modal-overlay" role="dialog" aria-label="Search" aria-modal="true">
+    <div
+      style="background:var(--bg-card);border:1px solid var(--border-bright);border-radius:var(--radius-lg);padding:1rem;max-width:560px;width:100%;margin-top:-20vh;box-shadow:var(--shadow);">
+      <input id="palette-input" type="search" placeholder="Search BOCRA... (Ctrl+K)" aria-label="Search BOCRA"
+        style="width:100%;background:transparent;border:none;color:var(--text-primary);font-size:1.1rem;padding:0.5rem;outline:none;"
+        oninput="filterPalette(this.value)" />
+      <div style="border-top:1px solid var(--border);margin-top:0.75rem;padding-top:0.75rem;">
+        <div id="palette-results">
+          <a href="#about" class="nav-dropdown-item"
+            onclick="document.getElementById('command-palette').classList.remove('open')">🏛 About BOCRA</a>
+          <a href="#services" class="nav-dropdown-item"
+            onclick="document.getElementById('command-palette').classList.remove('open')">⚙️ Our Mandate</a>
+          <a href="#licensing" class="nav-dropdown-item"
+            onclick="document.getElementById('command-palette').classList.remove('open')">📋 License Verification</a>
+          <a href="#complaints" class="nav-dropdown-item"
+            onclick="document.getElementById('command-palette').classList.remove('open')">📝 File a Complaint</a>
+          <a href="#news" class="nav-dropdown-item"
+            onclick="document.getElementById('command-palette').classList.remove('open')">📰 News & Events</a>
+          <a href="auth.html" class="nav-dropdown-item">🔑 Login / Register</a>
+          <a href="dashboard.html" class="nav-dropdown-item">📊 My Dashboard</a>
+          <a href="admin.html" class="nav-dropdown-item">🛡 Admin Panel</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main id="main-content">
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" aria-label="Hero banner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Serving Botswana Since 1996
+        </div>
+        <h1>
+          Connecting<br><span class="gradient-text">Botswana's Future</span><br>Through Smart Regulation
+        </h1>
+        <p>The Botswana Communications Regulatory Authority oversees telecommunications, broadcasting, postal and
+          internet services — protecting consumers and enabling a thriving digital economy.</p>
+        <div class="hero-actions">
+          <a href="#complaints" class="btn btn-primary btn-lg" aria-label="File a complaint with BOCRA">
+            📝 File a Complaint
+          </a>
+          <a href="auth.html" class="btn btn-secondary btn-lg" aria-label="Access your BOCRA portal">
+            🔐 Access Portal
+          </a>
+          <a href="#licensing" class="btn btn-green btn-lg" aria-label="Verify a license">
+            🔍 Verify License
+          </a>
+        </div>
+
+        <div class="hero-stats" role="list" aria-label="Key statistics">
+          <div class="hero-stat" role="listitem">
+            <div class="number"><span data-count="4.1" data-suffix="M">0</span></div>
+            <div class="label">Mobile Subscribers</div>
+          </div>
+          <div class="hero-stat" role="listitem">
+            <div class="number"><span data-count="74" data-suffix="%">0</span></div>
+            <div class="label">Internet Penetration</div>
+          </div>
+          <div class="hero-stat" role="listitem">
+            <div class="number"><span data-count="300" data-suffix="+">0</span></div>
+            <div class="label">Licensed Operators</div>
+          </div>
+          <div class="hero-stat" role="listitem">
+            <div class="number"><span data-count="29">0</span> <span style="color:var(--accent)">Yrs</span></div>
+            <div class="label">Of Regulation</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true"></div>
+    </section>
+
+    <!-- ===== STATS BAR ===== -->
+    <div class="stats-bar" role="region" aria-label="BOCRA Statistics">
+      <div class="stats-row">
+        <div class="stat-item" data-animate>
+          <div class="stat-number" data-count="4100000" data-suffix="">0</div>
+          <div class="stat-label">Active Subscribers</div>
+        </div>
+        <div class="stat-item" data-animate>
+          <div class="stat-number" data-count="74" data-suffix="%">0</div>
+          <div class="stat-label">Internet Penetration</div>
+        </div>
+        <div class="stat-item" data-animate>
+          <div class="stat-number" data-count="300" data-suffix="+">0</div>
+          <div class="stat-label">Licensed Entities</div>
+        </div>
+        <div class="stat-item" data-animate>
+          <div class="stat-number" data-count="21" data-suffix=" days">0</div>
+          <div class="stat-label">Type Approval Time</div>
+        </div>
+        <div class="stat-item" data-animate>
+          <div class="stat-number" data-count="12" data-suffix="">0</div>
+          <div class="stat-label">SADC Partners</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="section-inner">
+        <div class="section-header" data-animate>
+          <span class="section-tag">Who We Are</span>
+          <h2 id="about-heading">Regulating for a Connected Botswana</h2>
+          <p>BOCRA was established under the Communications Regulatory Authority Act (Cap 72:03) to regulate
+            communications services and safeguard consumer interests.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;" data-animate>
+          <div>
+            <div class="card" style="margin-bottom:1rem;">
+              <div style="font-size:1.8rem;margin-bottom:0.75rem;">🏛️</div>
+              <h3 style="font-size:1.1rem;margin-bottom:0.5rem;">Our Mission</h3>
+              <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;">To regulate the communications
+                sector in a fair, transparent and consistent manner to the benefit of all Batswana, while fostering
+                growth, innovation and universal access to communication services.</p>
+            </div>
+            <div class="card">
+              <div style="font-size:1.8rem;margin-bottom:0.75rem;">👁️</div>
+              <h3 style="font-size:1.1rem;margin-bottom:0.5rem;">Our Vision</h3>
+              <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;">A world-class communications
+                sector that supports Botswana's transition to a knowledge-based economy through accessible, affordable
+                and quality communications services.</p>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:1rem;">
+            <div class="card" style="border-color:rgba(0,116,217,0.3);">
+              <h3 style="font-size:0.95rem;margin-bottom:1rem;color:var(--accent);">📊 Key Mandate Areas</h3>
+              <ul style="display:flex;flex-direction:column;gap:0.6rem;">
+                <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.87rem;color:var(--text-secondary);">✅
+                  Licensing of telecommunications operators</li>
+                <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.87rem;color:var(--text-secondary);">✅
+                  Spectrum management &amp; frequency allocation</li>
+                <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.87rem;color:var(--text-secondary);">✅
+                  Broadcasting regulation (TV &amp; Radio)</li>
+                <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.87rem;color:var(--text-secondary);">✅
+                  Postal services oversight</li>
+                <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.87rem;color:var(--text-secondary);">✅
+                  Consumer protection &amp; complaints resolution</li>
+                <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.87rem;color:var(--text-secondary);">✅
+                  Cybersecurity (bwCIRT)</li>
+                <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.87rem;color:var(--text-secondary);">✅
+                  .bw ccTLD domain administration</li>
+                <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.87rem;color:var(--text-secondary);">✅
+                  Type approval of electronic devices</li>
+              </ul>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+              <div class="card" style="text-align:center;padding:1.25rem;">
+                <div style="font-size:2rem;font-weight:900;color:var(--accent);">1996</div>
+                <div style="font-size:0.78rem;color:var(--text-secondary);">Established</div>
+              </div>
+              <div class="card" style="text-align:center;padding:1.25rem;">
+                <div style="font-size:2rem;font-weight:900;color:var(--green);">ITU</div>
+                <div style="font-size:0.78rem;color:var(--text-secondary);">Member Since 1966</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SERVICES SECTION ===== -->
+    <section id="services" class="section" style="background:var(--bg-card2);" aria-labelledby="services-heading">
+      <div class="section-inner">
+        <div class="section-header" data-animate>
+          <span class="section-tag">Our Mandate</span>
+          <h2 id="services-heading">Comprehensive Regulatory Services</h2>
+          <p>BOCRA oversees communications across all sectors — from mobile networks to postal services, broadcasting to
+            internet governance.</p>
+        </div>
+        <div class="services-grid">
+          <article class="card service-card" data-animate tabindex="0" aria-label="Telecommunications regulation">
+            <div class="service-icon" aria-hidden="true">📡</div>
+            <h3>Telecommunications</h3>
+            <p>Licensing and regulating mobile networks, fixed-line operators, and ISPs. Enforcing quality of service
+              standards and spectrum management.</p>
+            <div class="card-arrow">Learn more →</div>
+          </article>
+          <article class="card service-card" data-animate tabindex="0" aria-label="Broadcasting regulation">
+            <div class="service-icon" style="background:linear-gradient(135deg,rgba(0,168,107,0.2),rgba(0,85,53,0.2));"
+              aria-hidden="true">📺</div>
+            <h3>Broadcasting</h3>
+            <p>Licensing TV and radio broadcasters. Monitoring content compliance and ensuring diverse, quality
+              programming for all Batswana.</p>
+            <div class="card-arrow">Learn more →</div>
+          </article>
+          <article class="card service-card" data-animate tabindex="0" aria-label="Postal services regulation">
+            <div class="service-icon" style="background:linear-gradient(135deg,rgba(217,119,6,0.2),rgba(120,66,3,0.2));"
+              aria-hidden="true">📮</div>
+            <h3>Postal Services</h3>
+            <p>Regulating postal operators and courier services. Ensuring reliable, affordable delivery services for
+              individuals and businesses.</p>
+            <div class="card-arrow">Learn more →</div>
+          </article>
+          <article class="card service-card" data-animate tabindex="0" aria-label="Internet and ccTLD services">
+            <div class="service-icon"
+              style="background:linear-gradient(135deg,rgba(139,92,246,0.2),rgba(76,29,149,0.2));" aria-hidden="true">🌐
+            </div>
+            <h3>Internet &amp; .bw ccTLD</h3>
+            <p>Administering the .bw country code domain. Promoting internet growth, digital inclusion, and
+              cybersecurity across Botswana.</p>
+            <div class="card-arrow">Learn more →</div>
+          </article>
+          <article class="card service-card" data-animate tabindex="0" aria-label="Cybersecurity and CIRT">
+            <div class="service-icon"
+              style="background:linear-gradient(135deg,rgba(229,62,62,0.2),rgba(120,10,10,0.2));" aria-hidden="true">🔒
+            </div>
+            <h3>Cybersecurity (bwCIRT)</h3>
+            <p>The Botswana Computer Incident Response Team (bwCIRT) responds to cyber threats, coordinates national
+              security and protects critical infrastructure.</p>
+            <div class="card-arrow">Learn more →</div>
+          </article>
+          <article class="card service-card" data-animate tabindex="0" aria-label="Type approval of devices">
+            <div class="service-icon" style="background:linear-gradient(135deg,rgba(16,185,129,0.2),rgba(5,72,50,0.2));"
+              aria-hidden="true">📱</div>
+            <h3>Type Approval</h3>
+            <p>Approving electronic devices for sale in Botswana. Our streamlined online portal now processes approvals
+              in just 21 working days.</p>
+            <div class="card-arrow">Verify device →</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LICENSE VERIFICATION ===== -->
+    <section id="licensing" class="section" aria-labelledby="licensing-heading">
+      <div class="section-inner">
+        <div class="section-header" data-animate>
+          <span class="section-tag">Licensing</span>
+          <h2 id="licensing-heading">Verify a BOCRA License</h2>
+          <p>Check if a company or operator holds a valid BOCRA license. Enter a license number (e.g. LIC-2024-5521) or
+            company name.</p>
+        </div>
+        <div style="max-width:580px;margin:0 auto;" data-animate>
+          <form id="verify-form" novalidate aria-label="License verification form">
+            <div style="display:flex;gap:0.75rem;margin-bottom:1rem;">
+              <input id="verify-input" type="text" class="form-input"
+                placeholder="Enter license ID or company name (e.g. LIC-2024-5521)"
+                aria-label="License ID or company name" required style="flex:1;" />
+              <button type="submit" class="btn btn-primary" aria-label="Verify license" style="white-space:nowrap;">🔍
+                Verify</button>
+            </div>
+          </form>
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:1.5rem;">
+            Try: <button
+              onclick="document.getElementById('verify-input').value='LIC-2024-5521';document.getElementById('verify-form').requestSubmit()"
+              style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:0.78rem;">LIC-2024-5521</button>
+            ·
+            <button
+              onclick="document.getElementById('verify-input').value='LIC-2023-4410';document.getElementById('verify-form').requestSubmit()"
+              style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:0.78rem;">LIC-2023-4410</button>
+            ·
+            <button
+              onclick="document.getElementById('verify-input').value='LIC-2022-3301';document.getElementById('verify-form').requestSubmit()"
+              style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:0.78rem;">LIC-2022-3301</button>
+          </div>
+          <div id="verify-result" class="verify-result" role="region" aria-live="polite"
+            aria-label="License verification result"></div>
+
+          <!-- Info Cards -->
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-top:2rem;">
+            <div class="card" style="text-align:center;padding:1.25rem;">
+              <div style="font-size:1.5rem;margin-bottom:0.5rem;">⚡</div>
+              <div style="font-size:0.82rem;font-weight:600;">Instant Results</div>
+              <div style="font-size:0.75rem;color:var(--text-muted);">Real-time database</div>
+            </div>
+            <div class="card" style="text-align:center;padding:1.25rem;">
+              <div style="font-size:1.5rem;margin-bottom:0.5rem;">🔒</div>
+              <div style="font-size:0.82rem;font-weight:600;">Verified Data</div>
+              <div style="font-size:0.75rem;color:var(--text-muted);">Official BOCRA records</div>
+            </div>
+            <div class="card" style="text-align:center;padding:1.25rem;">
+              <div style="font-size:1.5rem;margin-bottom:0.5rem;">📋</div>
+              <div style="font-size:0.82rem;font-weight:600;">Full Details</div>
+              <div style="font-size:0.75rem;color:var(--text-muted);">Coverage & expiry</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMPLAINTS SECTION ===== -->
+    <section id="complaints" class="section complaint-section" aria-labelledby="complaints-heading">
+      <div class="section-inner">
+        <div class="section-header" data-animate>
+          <span class="section-tag">Consumer Protection</span>
+          <h2 id="complaints-heading">File a Complaint</h2>
+          <p>Experiencing poor network quality, billing issues, or unauthorized charges? BOCRA will investigate and
+            resolve your complaint.</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:3rem;align-items:start;" data-animate>
+          <!-- Info Panel -->
+          <div>
+            <div class="card" style="margin-bottom:1rem;">
+              <h3 style="font-size:0.95rem;margin-bottom:1rem;">⏱ Resolution Timelines</h3>
+              <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.85rem;">
+                  <span style="color:var(--text-secondary);">Billing Disputes</span>
+                  <span class="badge badge-review">7–14 days</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.85rem;">
+                  <span style="color:var(--text-secondary);">Network Quality</span>
+                  <span class="badge badge-review">14–21 days</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.85rem;">
+                  <span style="color:var(--text-secondary);">Unauthorized Charges</span>
+                  <span class="badge badge-open">5–7 days</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.85rem;">
+                  <span style="color:var(--text-secondary);">Data Protection</span>
+                  <span class="badge badge-open">5–10 days</span>
+                </div>
+              </div>
+            </div>
+            <div class="card" style="border-color:rgba(0,168,107,0.25);background:rgba(0,168,107,0.05);">
+              <h3 style="font-size:0.9rem;margin-bottom:0.5rem;color:var(--green);">📞 Prefer to Call?</h3>
+              <p style="font-size:0.83rem;color:var(--text-secondary);line-height:1.6;">
+                Complaints Hotline:<br>
+                <a href="tel:+2673957755" style="color:var(--accent);font-weight:700;">+267 395 7755</a><br>
+                Mon–Fri, 7:30AM–4:30PM<br><br>
+                Email: <a href="mailto:complaints@bocra.org.bw" style="color:var(--accent);">complaints@bocra.org.bw</a>
+              </p>
+            </div>
+            <div class="card"
+              style="margin-top:1rem;background:rgba(0,116,217,0.05);border-color:var(--border-bright);">
+              <h3 style="font-size:0.9rem;margin-bottom:0.5rem;">🔒 Data Protection Notice</h3>
+              <p style="font-size:0.78rem;color:var(--text-secondary);line-height:1.6;">Your complaint data is handled
+                under the <strong>Botswana Data Protection Act 2018</strong>. We collect only what is necessary to
+                process your complaint and will not share it with third parties without consent.</p>
+            </div>
+          </div>
+
+          <!-- Complaint Form -->
+          <div class="complaint-form">
+            <form id="complaint-form" novalidate aria-label="Complaint submission form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="complaint-category" class="form-label">Complaint Type <span class="required"
+                      aria-hidden="true">*</span></label>
+                  <select id="complaint-category" class="form-select" required aria-required="true">
+                    <option value="">— Select —</option>
+                    <option value="network_quality">📶 Network Quality</option>
+                    <option value="billing">💳 Billing Dispute</option>
+                    <option value="unauthorized_charges">⚠️ Unauthorized Charges</option>
+                    <option value="service_outage">❌ Service Outage</option>
+                    <option value="data_protection">🔒 Data Protection</option>
+                    <option value="spectrum">📡 Spectrum Interference</option>
+                    <option value="other">📋 Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="complaint-operator" class="form-label">Operator / Company <span class="required"
+                      aria-hidden="true">*</span></label>
+                  <select id="complaint-operator" class="form-select" required aria-required="true">
+                    <option value="">— Select —</option>
+                    <option>BTC Smega</option>
+                    <option>Mascom Wireless</option>
+                    <option>Orange Botswana</option>
+                    <option>BTC Fixed Line</option>
+                    <option>Other ISP</option>
+                    <option>Other Broadcaster</option>
+                    <option>Other Postal</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="complaint-desc" class="form-label">Describe Your Issue <span class="required"
+                    aria-hidden="true">*</span></label>
+                <textarea id="complaint-desc" class="form-textarea" required aria-required="true"
+                  placeholder="Please describe in detail: What happened? When did it start? What steps have you taken?"
+                  rows="5"></textarea>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="complaint-priority" class="form-label">Priority</label>
+                  <select id="complaint-priority" class="form-select">
+                    <option value="low">🟢 Low</option>
+                    <option value="medium" selected>🟡 Medium</option>
+                    <option value="high">🔴 High</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="complaint-ref" class="form-label">Reference / Account No.</label>
+                  <input id="complaint-ref" type="text" class="form-input" placeholder="Optional"
+                    aria-label="Optional reference number" />
+                </div>
+              </div>
+              <div class="data-consent" role="note">
+                <strong>🔒 Data Usage Consent</strong><br>
+                By submitting, you consent to BOCRA processing your personal data to investigate this complaint per the
+                Data Protection Act 2018. Your data will be retained for 3 years and shared only with the implicated
+                operator as required.
+              </div>
+              <div class="form-group" style="margin-top:0.75rem;">
+                <label class="checkbox-group" for="consent-check">
+                  <input id="consent-check" type="checkbox" required aria-required="true" />
+                  I agree to the data processing terms above
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem;"
+                aria-label="Submit complaint">
+                📤 Submit Complaint
+              </button>
+              <div class="form-success-msg" role="alert" aria-live="assertive"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NEWS SECTION ===== -->
+    <section id="news" class="section" aria-labelledby="news-heading">
+      <div class="section-inner">
+        <div class="section-header" data-animate>
+          <span class="section-tag">News &amp; Media</span>
+          <h2 id="news-heading">Latest from BOCRA</h2>
+          <p>Stay informed with official regulatory news, announcements, and sector developments from the Botswana
+            Communications Regulatory Authority.</p>
+        </div>
+        <div class="tab-bar" role="tablist" aria-label="News categories" data-tabs>
+          <button class="tab-btn active" data-tab="all-news" role="tab" aria-selected="true">All News</button>
+          <button class="tab-btn" data-tab="regulation" role="tab" aria-selected="false">Regulation</button>
+          <button class="tab-btn" data-tab="technology" role="tab" aria-selected="false">Technology</button>
+          <button class="tab-btn" data-tab="events" role="tab" aria-selected="false">Events</button>
+        </div>
+        <div id="news-grid" class="news-grid" aria-label="News articles" aria-live="polite">
+          <!-- Loaded dynamically via app.js -->
+          <div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text-muted);">
+            <span class="loading-spinner"></span> Loading news...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TENDERS SECTION ===== -->
+    <section id="tenders" class="section" style="background:var(--bg-card2);" aria-labelledby="tenders-heading">
+      <div class="section-inner">
+        <div class="section-header" data-animate>
+          <span class="section-tag">Procurement</span>
+          <h2 id="tenders-heading">Open Tenders</h2>
+          <p>Current procurement opportunities at BOCRA. All tenders are conducted in accordance with the Public
+            Procurement and Asset Disposal Act.</p>
+        </div>
+        <div data-animate>
+          <div class="card" style="overflow:auto;">
+            <table class="data-table" aria-label="Open tenders table">
+              <thead>
+                <tr>
+                  <th scope="col">Tender No.</th>
+                  <th scope="col">Description</th>
+                  <th scope="col">Closing Date</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>BOC/T/01/2025</td>
+                  <td>Supply of ICT Equipment &amp; Software Licenses</td>
+                  <td>30 April 2025</td>
+                  <td><span class="badge badge-open">Open</span></td>
+                  <td><button class="btn btn-sm btn-secondary"
+                      onclick="App.toast('Tender document downloaded','success')">📥 Download</button></td>
+                </tr>
+                <tr>
+                  <td>BOC/T/02/2025</td>
+                  <td>Network Monitoring Platform — QoS System Upgrade</td>
+                  <td>15 May 2025</td>
+                  <td><span class="badge badge-open">Open</span></td>
+                  <td><button class="btn btn-sm btn-secondary"
+                      onclick="App.toast('Tender document downloaded','success')">📥 Download</button></td>
+                </tr>
+                <tr>
+                  <td>BOC/T/03/2025</td>
+                  <td>Security Guard Services — Head Office &amp; Regional Offices</td>
+                  <td>10 May 2025</td>
+                  <td><span class="badge badge-review">Closing Soon</span></td>
+                  <td><button class="btn btn-sm btn-secondary"
+                      onclick="App.toast('Tender document downloaded','success')">📥 Download</button></td>
+                </tr>
+                <tr>
+                  <td>BOC/T/04/2025</td>
+                  <td>Legal Advisory Services Framework Contract</td>
+                  <td>25 March 2025</td>
+                  <td><span class="badge badge-resolved">Closed</span></td>
+                  <td><span style="font-size:0.8rem;color:var(--text-muted);">Evaluation ongoing</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-top:1rem;text-align:center;">
+            All tender documents are available at BOCRA Head Office. For inquiries: <a
+              href="mailto:tenders@bocra.org.bw">tenders@bocra.org.bw</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="section-inner">
+        <div class="section-header" data-animate>
+          <span class="section-tag">Get in Touch</span>
+          <h2 id="contact-heading">Contact BOCRA</h2>
+          <p>We're here to help. Reach us through any of the channels below.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;" data-animate>
+          <div class="card" style="text-align:center;">
+            <div style="font-size:2rem;margin-bottom:0.75rem;">📍</div>
+            <h3 style="font-size:0.95rem;margin-bottom:0.5rem;">Head Office</h3>
+            <p style="font-size:0.83rem;color:var(--text-secondary);">Plot 50671, Letshego Place<br>Fairgrounds,
+              Gaborone<br>Botswana</p>
+          </div>
+          <div class="card" style="text-align:center;">
+            <div style="font-size:2rem;margin-bottom:0.75rem;">📞</div>
+            <h3 style="font-size:0.95rem;margin-bottom:0.5rem;">Telephone</h3>
+            <p style="font-size:0.83rem;"><a href="tel:+2673957755" style="color:var(--accent);font-weight:700;">+267
+                395 7755</a></p>
+            <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.3rem;">Mon–Fri, 7:30AM – 4:30PM</p>
+          </div>
+          <div class="card" style="text-align:center;">
+            <div style="font-size:2rem;margin-bottom:0.75rem;">📧</div>
+            <h3 style="font-size:0.95rem;margin-bottom:0.5rem;">Email</h3>
+            <p style="font-size:0.83rem;"><a href="mailto:info@bocra.org.bw"
+                style="color:var(--accent);">info@bocra.org.bw</a></p>
+            <p style="font-size:0.83rem;"><a href="mailto:complaints@bocra.org.bw"
+                style="color:var(--accent);">complaints@bocra.org.bw</a></p>
+          </div>
+          <div class="card" style="text-align:center;">
+            <div style="font-size:2rem;margin-bottom:0.75rem;">📠</div>
+            <h3 style="font-size:0.95rem;margin-bottom:0.5rem;">Fax / P.O. Box</h3>
+            <p style="font-size:0.83rem;color:var(--text-secondary);">Fax: +267 390 0526<br>P.O. Box 1396<br>Gaborone
+            </p>
+          </div>
+        </div>
+
+        <!-- Data Protection Notice -->
+        <div class="card" style="margin-top:2rem;border-color:rgba(0,168,107,0.25);background:rgba(0,168,107,0.04);"
+          data-animate>
+          <div style="display:flex;align-items:flex-start;gap:1rem;">
+            <div style="font-size:1.8rem;flex-shrink:0;">🔒</div>
+            <div>
+              <h3 style="font-size:0.95rem;margin-bottom:0.5rem;color:var(--green);">Data Protection &amp; Privacy
+                Commitment</h3>
+              <p style="font-size:0.83rem;color:var(--text-secondary);line-height:1.7;">
+                BOCRA is committed to protecting your personal data in compliance with the <strong>Botswana Data
+                  Protection Act 2018</strong>. We collect only the data necessary to provide our services, store it
+                securely with encryption, and will never sell your data to third parties. You have the right to access,
+                correct, or delete your personal data at any time. For privacy queries, contact our Data Protection
+                Officer at <a href="mailto:dpo@bocra.org.bw" style="color:var(--accent);">dpo@bocra.org.bw</a>.
+              </p>
+              <div class="compliance-badges" style="margin-top:0.75rem;">
+                <span class="compliance-badge">✅ DPA 2018 Compliant</span>
+                <span class="compliance-badge">✅ ISO 27001 Aligned</span>
+                <span class="compliance-badge">✅ SSL/TLS Encrypted</span>
+                <span class="compliance-badge">✅ GDPR Principles</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== NEWS MODAL ===== -->
+  <div id="news-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-news-title">
+    <div class="modal" style="max-width:680px;">
+      <div class="modal-header">
+        <div>
+          <span id="modal-news-category" class="news-tag" style="margin-bottom:0.5rem;display:inline-block;"></span>
+          <h2 class="modal-title" id="modal-news-title"></h2>
+        </div>
+        <button class="modal-close" aria-label="Close article">✕</button>
+      </div>
+      <img id="modal-news-img" src="" alt=""
+        style="width:100%;height:240px;object-fit:cover;border-radius:10px;margin-bottom:1.25rem;" />
+      <div style="display:flex;gap:1rem;font-size:0.8rem;color:var(--text-muted);margin-bottom:1.25rem;">
+        <span>📅 <span id="modal-news-date"></span></span>
+        <span>✍️ <span id="modal-news-author"></span></span>
+      </div>
+      <div id="modal-news-body" style="font-size:0.9rem;color:var(--text-secondary);line-height:1.8;"></div>
+      <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border);">
+        <button class="btn btn-secondary btn-sm" onclick="App.closeModal('news-modal')">← Back to News</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+          <div
+            style="width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg,#003B73,#0074D9);display:flex;align-items:center;justify-content:center;font-size:1.2rem;">
+            📡</div>
+          <div style="font-family:var(--font-display);font-weight:800;font-size:1.1rem;">BOCRA</div>
+        </div>
+        <p>Botswana Communications Regulatory Authority — regulating for a connected, inclusive and prosperous Botswana.
+        </p>
+        <div class="footer-social" style="margin-top:1rem;" aria-label="Social media links">
+          <a href="https://twitter.com/bocra_bw" aria-label="BOCRA on Twitter" rel="noopener noreferrer"
+            target="_blank">𝕏</a>
+          <a href="https://facebook.com/bocrabotswana" aria-label="BOCRA on Facebook" rel="noopener noreferrer"
+            target="_blank">f</a>
+          <a href="https://linkedin.com/company/bocra" aria-label="BOCRA on LinkedIn" rel="noopener noreferrer"
+            target="_blank">in</a>
+          <a href="https://youtube.com/bocra" aria-label="BOCRA on YouTube" rel="noopener noreferrer"
+            target="_blank">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Mandate</h4>
+        <ul>
+          <li><a href="#services">Telecommunications</a></li>
+          <li><a href="#services">Broadcasting</a></li>
+          <li><a href="#services">Postal Services</a></li>
+          <li><a href="#services">Internet & ccTLD</a></li>
+          <li><a href="#services">bwCIRT</a></li>
+          <li><a href="#services">Type Approval</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#licensing">License Verification</a></li>
+          <li><a href="#complaints">File a Complaint</a></li>
+          <li><a href="auth.html">BOCRA Portal</a></li>
+          <li><a href="#tenders">Tenders</a></li>
+          <li><a href="#news">News & Events</a></li>
+          <li><a href="#about">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal &amp; Policy</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Data Protection Act</a></li>
+          <li><a href="#">CRA Act</a></li>
+          <li><a href="#">Legislation</a></li>
+          <li><a href="#">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Botswana Communications Regulatory Authority. All rights reserved.</span>
+      <div class="compliance-badges">
+        <span class="compliance-badge">DPA 2018</span>
+        <span class="compliance-badge">WCAG 2.1 AA</span>
+        <span class="compliance-badge">ISO 27001</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== CHATBOT ===== -->
+  <button class="chatbot-trigger" aria-label="Open Cypher - BOCRA AI Assistant" aria-expanded="false"
+    aria-controls="chatbot-window">
+    🤖
+    <span class="chat-badge" aria-label="1 new message" style="display:none;">1</span>
+  </button>
+  <div id="chatbot-window" class="chatbot-window" role="dialog" aria-label="Cypher - BOCRA AI Assistant"
+    aria-modal="false">
+    <div class="chat-header">
+      <div class="chat-avatar" aria-hidden="true">🤖</div>
+      <div class="chat-header-info">
+        <h4>Cypher</h4>
+        <span>● Online — BOCRA AI Assistant</span>
+      </div>
+      <div class="chat-header-actions">
+        <button class="chat-header-btn" aria-label="Minimize chat" title="Minimize">—</button>
+        <button class="chat-header-btn" id="chat-close" aria-label="Close chat">✕</button>
+      </div>
+    </div>
+    <div class="chat-lang-toggle" role="group" aria-label="Language selection">
+      <button class="lang-btn active" data-lang="en" aria-pressed="true">🇬🇧 English</button>
+      <button class="lang-btn" data-lang="tn" aria-pressed="false">🇧🇼 Setswana</button>
+    </div>
+    <div id="chat-messages" class="chat-messages" role="log" aria-label="Chat messages" aria-live="polite"></div>
+    <div id="quick-replies" class="chat-quick-replies" role="group" aria-label="Quick reply options"></div>
+    <div class="chat-input-row">
+      <textarea id="chat-input" class="chat-input" rows="1" placeholder="Ask Cypher anything..."
+        aria-label="Type your message to Cypher" maxlength="500"></textarea>
+      <button id="chat-send" class="chat-send" aria-label="Send message">➤</button>
+    </div>
+  </div>
+
+  <!-- ===== COOKIE BANNER ===== -->
+  <div class="cookie-banner" role="alert" aria-live="polite">
+    <p>🍪 BOCRA uses cookies to improve your experience and ensure compliance with the Data Protection Act 2018. We use
+      only essential and analytics cookies.</p>
+    <div class="cookie-banner-actions">
+      <button id="reject-cookies" class="btn btn-secondary btn-sm">Essential Only</button>
+      <button id="accept-cookies" class="btn btn-primary btn-sm">Accept All</button>
+    </div>
+  </div>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" aria-label="Scroll to top" title="Back to top">↑</button>
+
+  <!-- Toast container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" role="status"></div>
+
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+  <script src="chatbot.js"></script>
+  <script>
+    function filterPalette(q) {
+      const items = document.querySelectorAll('#palette-results a');
+      items.forEach(item => {
+        item.style.display = item.textContent.toLowerCase().includes(q.toLowerCase()) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+
+</html>

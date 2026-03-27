@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sign in or create your BOCRA account to access the regulatory portal, track complaints and verify licenses." />
+  <title>BOCRA — Login & Register</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23003B73'/><text y='24' x='4' font-size='22'>📡</text></svg>" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="bg-mesh" aria-hidden="true"></div>
+  <div class="particles" aria-hidden="true"></div>
+
+  <!-- Minimal nav -->
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:64px;background:rgba(6,10,18,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);">
+    <a href="index.html" style="display:flex;align-items:center;gap:0.75rem;text-decoration:none;">
+      <div style="width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#003B73,#0074D9);display:flex;align-items:center;justify-content:center;font-size:1.2rem;">📡</div>
+      <span style="font-family:var(--font-display);font-weight:800;font-size:1rem;color:var(--text-primary);">BOCRA</span>
+    </a>
+    <a href="index.html" class="btn btn-secondary btn-sm">← Back to Home</a>
+  </nav>
+
+  <main id="main-content" class="auth-page" style="padding-top:80px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;max-width:1000px;width:100%;align-items:center;">
+
+      <!-- Left: Branding panel -->
+      <div style="display:none;" class="auth-brand-panel" aria-hidden="true"><!-- shown on desktop via CSS --></div>
+      <div class="anim-fade-up" style="display:flex;flex-direction:column;gap:1.5rem;max-width:480px;">
+        <div>
+          <div style="font-size:2rem;margin-bottom:0.75rem;">🏛️</div>
+          <h2 style="font-family:var(--font-display);font-size:1.6rem;font-weight:800;margin-bottom:0.5rem;">Your BOCRA Portal</h2>
+          <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.7;">Access the full suite of BOCRA digital services. Track your complaints in real-time, verify operator licenses, and manage your regulatory profile — all in one place.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.9rem;">
+          <div style="display:flex;align-items:center;gap:0.75rem;" class="anim-fade-up-delay1">
+            <div style="width:36px;height:36px;border-radius:9px;background:rgba(0,116,217,0.15);border:1px solid var(--border-bright);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">📝</div>
+            <div>
+              <div style="font-size:0.88rem;font-weight:600;">File &amp; Track Complaints</div>
+              <div style="font-size:0.78rem;color:var(--text-secondary);">Submit and monitor your complaints in real time</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;" class="anim-fade-up-delay1">
+            <div style="width:36px;height:36px;border-radius:9px;background:rgba(0,168,107,0.15);border:1px solid rgba(0,168,107,0.3);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">🔍</div>
+            <div>
+              <div style="font-size:0.88rem;font-weight:600;">License Verification</div>
+              <div style="font-size:0.78rem;color:var(--text-secondary);">Instantly verify any BOCRA-licensed operator</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;" class="anim-fade-up-delay2">
+            <div style="width:36px;height:36px;border-radius:9px;background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.3);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">📊</div>
+            <div>
+              <div style="font-size:0.88rem;font-weight:600;">Interactive Dashboard</div>
+              <div style="font-size:0.78rem;color:var(--text-secondary);">Personalised regulatory analytics and updates</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;" class="anim-fade-up-delay2">
+            <div style="width:36px;height:36px;border-radius:9px;background:rgba(229,62,62,0.12);border:1px solid rgba(229,62,62,0.25);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">🔒</div>
+            <div>
+              <div style="font-size:0.88rem;font-weight:600;">Secure &amp; Compliant</div>
+              <div style="font-size:0.78rem;color:var(--text-secondary);">Data protected per Botswana DPA 2018</div>
+            </div>
+          </div>
+        </div>
+        <div class="compliance-badges">
+          <span class="compliance-badge">🔒 DPA 2018</span>
+          <span class="compliance-badge">✅ Encrypted</span>
+          <span class="compliance-badge">♿ WCAG 2.1</span>
+        </div>
+        <!-- Demo credentials hint -->
+        <div style="background:rgba(0,116,217,0.06);border:1px solid var(--border-bright);border-radius:10px;padding:1rem;font-size:0.8rem;">
+          <strong>🧪 Demo Credentials:</strong><br>
+          <span style="color:var(--text-secondary);">
+            User: <code style="color:var(--accent);">user@example.com</code> / <code style="color:var(--accent);">User@2025</code><br>
+            Admin: <code style="color:var(--accent);">admin@bocra.org.bw</code> / <code style="color:var(--accent);">Admin@2025</code>
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: Auth Card -->
+      <div class="auth-card anim-fade-up" style="animation-delay:0.1s;">
+        <div class="auth-logo">
+          <div class="logo-circle" aria-hidden="true">📡</div>
+          <h1>BOCRA Portal</h1>
+          <p>Botswana Communications Regulatory Authority</p>
+        </div>
+
+        <!-- Tab switcher -->
+        <div class="auth-tabs" role="tablist" aria-label="Login or Register">
+          <button class="auth-tab active" id="tab-login" role="tab" aria-selected="true" aria-controls="panel-login" onclick="switchTab('login')">Sign In</button>
+          <button class="auth-tab" id="tab-signup" role="tab" aria-selected="false" aria-controls="panel-signup" onclick="switchTab('signup')">Create Account</button>
+        </div>
+
+        <!-- ===== LOGIN PANEL ===== -->
+        <div id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+          <form id="login-form" novalidate aria-label="Sign in form">
+            <div class="form-group">
+              <label for="login-email" class="form-label">Email Address <span class="required" aria-hidden="true">*</span></label>
+              <input id="login-email" type="email" class="form-input" placeholder="you@example.com"
+                required aria-required="true" autocomplete="email" />
+              <div class="form-error" id="login-email-err" role="alert"></div>
+            </div>
+            <div class="form-group">
+              <label for="login-password" class="form-label">Password <span class="required" aria-hidden="true">*</span></label>
+              <div class="password-toggle">
+                <input id="login-password" type="password" class="form-input" placeholder="Your password"
+                  required aria-required="true" autocomplete="current-password" />
+                <button type="button" class="toggle-eye" onclick="togglePw('login-password',this)" aria-label="Show/hide password">👁</button>
+              </div>
+              <div class="form-error" id="login-pw-err" role="alert"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;font-size:0.82rem;">
+              <label class="checkbox-group" for="remember-me">
+                <input id="remember-me" type="checkbox" /> Remember me
+              </label>
+              <a href="#" style="color:var(--accent);">Forgot password?</a>
+            </div>
+            <div id="login-error" style="display:none;background:rgba(229,62,62,0.1);border:1px solid rgba(229,62,62,0.3);border-radius:8px;padding:0.75rem;font-size:0.83rem;color:var(--danger);margin-bottom:1rem;" role="alert"></div>
+            <button type="submit" id="login-btn" class="btn btn-primary" style="width:100%;justify-content:center;" aria-label="Sign in to BOCRA">
+              🔑 Sign In
+            </button>
+          </form>
+          <div class="auth-divider">or continue with demo</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+            <button onclick="quickLogin('user@example.com','User@2025')" class="btn btn-secondary btn-sm" style="justify-content:center;" aria-label="Demo user login">
+              👤 Demo User
+            </button>
+            <button onclick="quickLogin('admin@bocra.org.bw','Admin@2025')" class="btn btn-secondary btn-sm" style="justify-content:center;" aria-label="Demo admin login">
+              🛡 Demo Admin
+            </button>
+          </div>
+        </div>
+
+        <!-- ===== SIGNUP PANEL ===== -->
+        <div id="panel-signup" style="display:none;" role="tabpanel" aria-labelledby="tab-signup">
+          <form id="signup-form" novalidate aria-label="Account registration form">
+            <div class="form-group">
+              <label for="signup-name" class="form-label">Full Name <span class="required" aria-hidden="true">*</span></label>
+              <input id="signup-name" type="text" class="form-input" placeholder="Keabetswe Motlhabi"
+                required aria-required="true" autocomplete="name" />
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="signup-email" class="form-label">Email <span class="required" aria-hidden="true">*</span></label>
+                <input id="signup-email" type="email" class="form-input" placeholder="you@example.com"
+                  required aria-required="true" autocomplete="email" />
+              </div>
+              <div class="form-group">
+                <label for="signup-phone" class="form-label">Phone Number</label>
+                <input id="signup-phone" type="tel" class="form-input" placeholder="+267 71 234 567"
+                  autocomplete="tel" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="signup-id" class="form-label">National ID / Passport <span class="required" aria-hidden="true">*</span></label>
+              <input id="signup-id" type="text" class="form-input" placeholder="Omang / Passport Number"
+                required aria-required="true" />
+            </div>
+            <div class="form-group">
+              <label for="password" class="form-label">Password <span class="required" aria-hidden="true">*</span></label>
+              <div class="password-toggle">
+                <input id="password" type="password" class="form-input" placeholder="Min 8 chars, include uppercase &amp; symbol"
+                  required aria-required="true" autocomplete="new-password" />
+                <button type="button" class="toggle-eye" onclick="togglePw('password',this)" aria-label="Show/hide password">👁</button>
+              </div>
+              <div id="pw-strength" style="margin-top:0.4rem;"></div>
+            </div>
+            <div class="form-group">
+              <label for="signup-confirm" class="form-label">Confirm Password <span class="required" aria-hidden="true">*</span></label>
+              <input id="signup-confirm" type="password" class="form-input" placeholder="Repeat password"
+                required aria-required="true" autocomplete="new-password" />
+            </div>
+            <div class="data-consent" role="note">
+              <strong>🔒 Data Protection Notice (DPA 2018)</strong><br>
+              BOCRA will process your personal data to provide regulatory services. Your data is stored securely and encrypted. You can request access, correction or deletion at any time. Contact: <a href="mailto:dpo@bocra.org.bw" style="color:var(--accent);">dpo@bocra.org.bw</a>
+            </div>
+            <div class="form-group">
+              <label class="checkbox-group" for="agree-terms">
+                <input id="agree-terms" type="checkbox" required aria-required="true" />
+                I agree to the <a href="#" style="color:var(--accent);">Terms of Service</a> and <a href="#" style="color:var(--accent);">Privacy Policy</a>
+              </label>
+            </div>
+            <div class="form-group">
+              <label class="checkbox-group" for="agree-data">
+                <input id="agree-data" type="checkbox" required aria-required="true" />
+                I consent to processing of my personal data per the Botswana DPA 2018
+              </label>
+            </div>
+            <div id="signup-error" style="display:none;background:rgba(229,62,62,0.1);border:1px solid rgba(229,62,62,0.3);border-radius:8px;padding:0.75rem;font-size:0.83rem;color:var(--danger);margin-bottom:1rem;" role="alert"></div>
+            <button type="submit" id="signup-btn" class="btn btn-primary" style="width:100%;justify-content:center;" aria-label="Create BOCRA Account">
+              ✅ Create Account
+            </button>
+          </form>
+        </div>
+
+        <p style="text-align:center;font-size:0.75rem;color:var(--text-muted);margin-top:1.25rem;">
+          🔒 Protected by SSL encryption · <a href="#" style="color:var(--accent);">Privacy Policy</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" role="status"></div>
+
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+  <script src="chatbot.js"></script>
+  <script>
+    // Check if already logged in
+    const existingSession = db.getSession();
+    if (existingSession) {
+      window.location.href = existingSession.user.role === 'admin' ? 'admin.html' : 'dashboard.html';
+    }
+
+    // Check for #signup hash
+    if (window.location.hash === '#signup') switchTab('signup');
+
+    function switchTab(tab) {
+      document.getElementById('panel-login').style.display = tab === 'login' ? 'block' : 'none';
+      document.getElementById('panel-signup').style.display = tab === 'signup' ? 'block' : 'none';
+      document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+      document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
+      document.getElementById('tab-login').setAttribute('aria-selected', tab === 'login');
+      document.getElementById('tab-signup').setAttribute('aria-selected', tab === 'signup');
+    }
+
+    function togglePw(id, btn) {
+      const input = document.getElementById(id);
+      if (input.type === 'password') { input.type = 'text'; btn.textContent = '🙈'; }
+      else { input.type = 'password'; btn.textContent = '👁'; }
+    }
+
+    async function quickLogin(email, password) {
+      document.getElementById('login-email').value = email;
+      document.getElementById('login-password').value = password;
+      await handleLogin(email, password);
+    }
+
+    async function handleLogin(email, password) {
+      const btn = document.getElementById('login-btn');
+      const errEl = document.getElementById('login-error');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loading-spinner"></span> Signing in...';
+      errEl.style.display = 'none';
+      await new Promise(r => setTimeout(r, 700));
+      const { data, error } = await db.signIn(email, password);
+      if (error) {
+        btn.disabled = false;
+        btn.innerHTML = '🔑 Sign In';
+        errEl.textContent = error.message;
+        errEl.style.display = 'block';
+      } else {
+        btn.innerHTML = '✅ Success! Redirecting...';
+        App.toast('Welcome back, ' + data.user.full_name.split(' ')[0] + '!', 'success');
+        setTimeout(() => {
+          window.location.href = data.user.role === 'admin' ? 'admin.html' : 'dashboard.html';
+        }, 900);
+      }
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await handleLogin(
+        document.getElementById('login-email').value.trim(),
+        document.getElementById('login-password').value
+      );
+    });
+
+    document.getElementById('signup-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('signup-btn');
+      const errEl = document.getElementById('signup-error');
+      errEl.style.display = 'none';
+
+      const name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim();
+      const phone = document.getElementById('signup-phone').value.trim();
+      const nationalId = document.getElementById('signup-id').value.trim();
+      const pw = document.getElementById('password').value;
+      const confirm = document.getElementById('signup-confirm').value;
+      const agreeTerms = document.getElementById('agree-terms').checked;
+      const agreeData = document.getElementById('agree-data').checked;
+
+      if (!agreeTerms || !agreeData) {
+        errEl.textContent = 'Please accept all required consents.';
+        errEl.style.display = 'block'; return;
+      }
+      if (pw !== confirm) {
+        errEl.textContent = 'Passwords do not match.';
+        errEl.style.display = 'block'; return;
+      }
+      if (pw.length < 8 || !/[A-Z]/.test(pw) || !/[0-9!@#$%^&*]/.test(pw)) {
+        errEl.textContent = 'Password must be at least 8 characters with uppercase and a number/symbol.';
+        errEl.style.display = 'block'; return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loading-spinner"></span> Creating account...';
+      await new Promise(r => setTimeout(r, 900));
+      const { data, error } = await db.signUp(email, pw, { full_name: name, phone, national_id: nationalId });
+      if (error) {
+        btn.disabled = false;
+        btn.innerHTML = '✅ Create Account';
+        errEl.textContent = error.message;
+        errEl.style.display = 'block';
+      } else {
+        App.toast('Account created! Welcome, ' + name.split(' ')[0] + '!', 'success');
+        setTimeout(() => { window.location.href = 'dashboard.html'; }, 1000);
+      }
+    });
+  </script>
+</body>
+</html>
